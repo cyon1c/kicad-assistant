@@ -10,7 +10,7 @@ These are the toolkit's standing rules (formerly an always-on rule). The plugin'
 
 ## Repository model
 
-- **kicad-cursor** is a toolkit repo — it does not contain board designs. Never create or edit `.kicad_pro`,
+- **kicad-assistant** is a toolkit repo — it does not contain board designs. Never create or edit `.kicad_pro`,
   `.kicad_sch`, or `.kicad_pcb` files inside it.
 - The KiCad project lives elsewhere. Board metadata (`design.yaml`, `constraints.md`, `bom-targets.yaml`,
   `datasheets/`, `research/`, `design-log/`) lives in the **user's project directory**, not in the toolkit.
@@ -51,10 +51,10 @@ Full detail: [docs/workflow.md](../../docs/workflow.md); authoritative roles, ga
 ## Which project? (configuration)
 
 `kicad-step` resolves the target board in this order: `--project-dir` → `--project` → `KICAD_PROJECT_DIR` →
-`KICAD_PROJECT` → `activeProject` in `kicad-cursor.yaml` → legacy `projectDir`.
+`KICAD_PROJECT` → `activeProject` in `kicad-assist.yaml` → legacy `projectDir`.
 When run from inside a folder containing a `.kicad_pro`, `kicad-step` sets `KICAD_PROJECT_DIR` to that folder.
 
-`kicad-cursor.yaml` (in the toolkit repo, gitignored) holds:
+`kicad-assist.yaml` (in the toolkit repo, gitignored) holds:
 
 | Key | Purpose |
 |-----|---------|
@@ -68,7 +68,7 @@ When run from inside a folder containing a `.kicad_pro`, `kicad-step` sets `KICA
 Switch targets: `kicad-projects use <name>`
 
 Before multi-step work, read `design.yaml`, `constraints.md`, and `bom-targets.yaml` in the **project directory**.
-Never hardcode absolute or platform-specific paths in committed files — use `kicad-cursor.yaml`, env vars, or `pathlib`.
+Never hardcode absolute or platform-specific paths in committed files — use `kicad-assist.yaml`, env vars, or `pathlib`.
 
 ## Project directory layout
 
@@ -100,7 +100,7 @@ For schematic understanding, run `dump-design-context` and read `<project>/desig
 
 ## Symbol library
 
-- Import parts with `fetch-part` into the library configured in `kicad-cursor.yaml` (`symbolLibrary.path`).
+- Import parts with `fetch-part` into the library configured in `kicad-assist.yaml` (`symbolLibrary.path`).
 - Prefer existing library symbols; `fetch-part` only for missing LCSC parts.
 
 ## Verification

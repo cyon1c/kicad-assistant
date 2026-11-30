@@ -1,6 +1,6 @@
 # Schematic design workflow plan
 
-This document is the **authoritative plan** for how kicad-cursor supports hand-drawn schematic design. It defines roles, gates, project layout, tools, and implementation order. Skills and templates should be built to match this plan — not the other way around.
+This document is the **authoritative plan** for how kicad-assistant supports hand-drawn schematic design. It defines roles, gates, project layout, tools, and implementation order. Skills and templates should be built to match this plan — not the other way around.
 
 **Status:** Implemented (2026-09-05) — Phases 0–4 of §7 are complete; skills, templates, and docs match this document. Remaining items are in §7 Deferred.  
 **Scope:** Schematic phase only. PCB layout workflow is deferred.
@@ -15,7 +15,7 @@ See also: [workflow.md](workflow.md) (user-facing guide derived from this plan),
 |-----------|---------|
 | **User draws schematics** | All edits to `.kicad_sch` are made by the human in KiCad. Agents do not place, wire, or modify schematic sheets. |
 | **Konnect is read-only for schematics** | Konnect provides accurate **design context** (connectivity, parts on sheet) and **JLCPCB part lookup** — not schematic authoring. No `add_schematic_component`, routing, or placement via MCP for schematic work. |
-| **External project model** | Board files and metadata live in the user's KiCad project directory (`projectDir` in `kicad-cursor.yaml`), not in this repo. |
+| **External project model** | Board files and metadata live in the user's KiCad project directory (`projectDir` in `kicad-assist.yaml`), not in this repo. |
 | **ICs before passives (selection)** | After design consultation, only **ICs** (and electromechanical parts) get LCSC numbers and `fetch-part` imports. **Passive LCSC assignment** happens after schematic build and review. |
 | **Values before passive LCSC** | At schematic review, every passive must have a **value field** (e.g. `100nF`, `10k`, `0.01Ω`). LCSC part numbers for passives are filled in the later passive pass. |
 | **Review includes ERC** | Schematic review is not complete without running ERC on the saved schematic and triaging violations. |
@@ -273,7 +273,7 @@ design-log/ updated continuously at steps 1–6
 
 ## 4. Project directory layout
 
-All paths relative to `<projectDir>` (configured in `kicad-cursor.yaml`).
+All paths relative to `<projectDir>` (configured in `kicad-assist.yaml`).
 
 ```text
 my-board/
@@ -419,7 +419,7 @@ Agent marks review complete without ERC. **Mitigation:** `schematic-review` skil
 
 ### Phase 0 — Align repo with this document
 
-- [x] External project model (`kicad-cursor.yaml`, examples template)
+- [x] External project model (`kicad-assist.yaml`, examples template)
 - [x] `extract-datasheet`, `dump-design-context`, `fetch-part`, `verify-erc` steps
 - [x] This plan document
 - [x] Link from README and usage.md

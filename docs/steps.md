@@ -44,7 +44,7 @@ After (low token):
 kicad-step draw-board-outline
 ```
 
-(Project path comes from `kicad-cursor.yaml`.)
+(Project path comes from `kicad-assist.yaml`.)
 
 ## Adding a step
 

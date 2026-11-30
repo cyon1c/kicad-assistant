@@ -11,7 +11,7 @@ Works on Windows, macOS, and Linux. Where commands differ, both forms are shown 
 | `kicad-cli` | `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe` | `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli` | `/usr/bin/kicad-cli` |
 | JLC parts DB | `%APPDATA%/konnect/jlcpcb.db` | `~/Library/Application Support/konnect/jlcpcb.db` | `~/.local/share/konnect/jlcpcb.db` |
 
-`kicad-cli` is auto-detected from `PATH` first, then the platform default above. Override with `kicadCli` in `kicad-cursor.yaml` or the `KICAD_CLI` env var.
+`kicad-cli` is auto-detected from `PATH` first, then the platform default above. Override with `kicadCli` in `kicad-assist.yaml` or the `KICAD_CLI` env var.
 
 ## 1. KiCad IPC API
 
@@ -23,19 +23,19 @@ Works on Windows, macOS, and Linux. Where commands differ, both forms are shown 
 For PCB work, open **PCB Editor** with your board loaded.
 For schematic work, open **Schematic Editor** with your schematic loaded.
 
-## 2. Configure kicad-cursor
+## 2. Configure kicad-assistant
 
 Copy and edit the local config:
 
 ```powershell
-Copy-Item kicad-cursor.yaml.example kicad-cursor.yaml
+Copy-Item kicad-assist.yaml.example kicad-assist.yaml
 ```
 
 ```bash
-cp kicad-cursor.yaml.example kicad-cursor.yaml
+cp kicad-assist.yaml.example kicad-assist.yaml
 ```
 
-Set `activeProject` and `projects` in `kicad-cursor.yaml`, plus `symbolLibrary.path` for your shared library. See [usage.md](usage.md).
+Set `activeProject` and `projects` in `kicad-assist.yaml`, plus `symbolLibrary.path` for your shared library. See [usage.md](usage.md).
 
 ## 3. MCP server (Konnect)
 
@@ -84,7 +84,7 @@ uv run python scripts/fetch_part.py C80200 --symbol    # symbol only
 uv run python scripts/fetch_part.py C80200 --footprint # footprint only
 ```
 
-Output goes to the library path in `kicad-cursor.yaml` (`symbolLibrary.path/global.*`).
+Output goes to the library path in `kicad-assist.yaml` (`symbolLibrary.path/global.*`).
 
 `fetch_part.py` runs `fix-symbol-lib.py` automatically after full/symbol imports. easyeda2kicad 1.x sometimes appends symbols outside the library block, which makes KiCad ignore them.
 
@@ -121,7 +121,7 @@ On Windows use forward slashes or escaped backslashes (`C:/path/to/global-kicad-
 1. Create a folder for your board (outside this repo).
 2. Copy metadata from `examples/kicad-project-template/` (skip `meta/`).
 3. Create the KiCad project in that folder (`File → New Project`).
-4. Add the folder as a project target: `kicad-projects add my-board C:/path/to/folder` (or set `projects` in `kicad-cursor.yaml`).
+4. Add the folder as a project target: `kicad-projects add my-board C:/path/to/folder` (or set `projects` in `kicad-assist.yaml`).
 
 ## 8. Python environment and tests
 
@@ -177,11 +177,11 @@ Invoke **one** explicitly per session — see [workflow.md](workflow.md) for the
 
 | Symptom | Fix |
 |---------|-----|
-| No KiCad project configured | Create `kicad-cursor.yaml` from example |
+| No KiCad project configured | Create `kicad-assist.yaml` from example |
 | MCP can't connect | KiCad not running or IPC disabled (PCB tools) |
 | Konnect not found | Run `uv run python scripts/install_konnect.py` or install the PCM plugin |
 | MCP server fails to start | `uv` must be on your PATH — the plugin's `.mcp.json` launches Konnect through it |
-| `kicad-cli not found` | Add KiCad to your PATH or set `kicadCli` in `kicad-cursor.yaml` |
+| `kicad-cli not found` | Add KiCad to your PATH or set `kicadCli` in `kicad-assist.yaml` |
 | Old kicad-mcp still loading | `claude mcp list`, then `claude mcp remove <name>` for anything but `konnect` |
 | Symbols missing after fetchPart | Run `fix-symbol-lib`, restart KiCad |
 | Footprints not found | Check fp-lib-table name is `global`, path is `global.pretty` |

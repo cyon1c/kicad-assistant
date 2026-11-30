@@ -25,7 +25,7 @@ If the user asks for a *review*, use `/kicad:schematic-review` — it runs ERC a
 
 ## Commands (via step runner)
 
-Uses `activeProject` from `kicad-cursor.yaml`:
+Uses `activeProject` from `kicad-assist.yaml`:
 
 ```bash
 kicad-step verify-erc

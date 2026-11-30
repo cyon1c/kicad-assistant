@@ -23,8 +23,8 @@ bin/konnect.exe
 # Secrets and local config
 .env
 *.key
-kicad-cursor.yaml
-.kicad-cursor.yaml
+kicad-assist.yaml
+.kicad-assist.yaml
 
 # Local scratch / one-off scripts
 tmp_*/

@@ -20,7 +20,7 @@ from typing import Any, Optional
 
 import yaml
 
-from kicad_cursor_config import addProjectArgs, findProjectFiles, resolveKicadCli, resolveProjectDir
+from kicad_assist_config import addProjectArgs, findProjectFiles, resolveKicadCli, resolveProjectDir
 
 GENERIC_LIB_PATTERNS = (
     re.compile(r"^Connector", re.I),
