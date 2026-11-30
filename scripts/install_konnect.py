@@ -118,7 +118,7 @@ def main() -> int:
     result = subprocess.run([str(installed), "--version"], check=False)
     if result.returncode != 0:
         print("WARNING: binary did not report a version", file=sys.stderr)
-    print("Reload MCP in Cursor to pick up the konnect server.")
+    print("Run /mcp in Claude Code and reconnect konnect to pick up the server.")
     return 0
 
 
