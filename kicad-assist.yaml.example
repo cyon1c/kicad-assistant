@@ -16,6 +16,11 @@ projects:
 # Legacy single-project key still works when projects/activeProject are unset:
 # projectDir: ~/projects/my-board
 
+# Optional: boards that share one research repo's datasheets (extract-datasheet reads
+# and writes here instead of <project>/datasheets).
+# datasheetsDirs:
+#   my-board: ~/projects/my-system-research/datasheets
+
 # Shared symbol/footprint library used by fetch-part and component-select
 symbolLibrary:
   nickname: global

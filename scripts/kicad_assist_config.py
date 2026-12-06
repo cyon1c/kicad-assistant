@@ -290,4 +290,13 @@ def findProjectFiles(projectDir: Path) -> tuple[Path, Path, str]:
 
 
 def projectDatasheetsDir(projectDir: Path) -> Path:
+    """`datasheetsDirs[<target>]` from kicad-assist.yaml when set, so several board projects
+    can share one research repo's datasheets; otherwise <projectDir>/datasheets."""
+    config = loadConfig()
+    overrides = config.get("datasheetsDirs")
+    if isinstance(overrides, dict):
+        resolved = projectDir.resolve()
+        for name, path in parseProjectsMap(config.get("projects")).items():
+            if name in overrides and path.resolve() == resolved:
+                return Path(str(overrides[name])).expanduser()
     return projectDir / "datasheets"

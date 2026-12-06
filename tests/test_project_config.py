@@ -76,6 +76,17 @@ class ProjectConfigTests(unittest.TestCase):
             resolved = config.resolveProjectDir()
         self.assertEqual(resolved, self.otherProjectDir.resolve())
 
+    @mock.patch.object(config, "configFilePath")
+    def testDatasheetsDirOverride(self, configFilePath: mock.MagicMock) -> None:
+        configFilePath.return_value = self.configPath
+        shared = self.repoRoot / "research" / "datasheets"
+        self.writeConfig(
+            f"projects:\n  board-a: {self.projectDir}\n  board-b: {self.otherProjectDir}\n"
+            f"datasheetsDirs:\n  board-a: {shared}\n"
+        )
+        self.assertEqual(config.projectDatasheetsDir(self.projectDir), shared)
+        self.assertEqual(config.projectDatasheetsDir(self.otherProjectDir), self.otherProjectDir / "datasheets")
+
 
 if __name__ == "__main__":
     unittest.main()
